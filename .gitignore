@@ -1,0 +1,15 @@
+/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store

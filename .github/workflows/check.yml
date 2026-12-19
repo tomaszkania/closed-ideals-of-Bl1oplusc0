@@ -1,0 +1,32 @@
+name: Build and check the paper
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install TeX and PDF utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            make python3 poppler-utils texlive-latex-base texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended
+      - name: Compile the manuscript and run checks
+        run: make check
+      - name: Save the newly built PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: Closed-ideals
+          path: build/Closed_ideals.pdf
+          if-no-files-found: error
