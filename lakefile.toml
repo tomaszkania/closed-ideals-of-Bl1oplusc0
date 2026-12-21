@@ -1,0 +1,6 @@
+name = "closed-ideals"
+defaultTargets = ["ClosedIdeals"]
+
+[[lean_lib]]
+name = "ClosedIdeals"
+leanOptions = {warningAsError = true}

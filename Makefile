@@ -4,7 +4,7 @@ LATEX := pdflatex -no-shell-escape -halt-on-error -file-line-error -interaction=
 PYTHON ?= python3
 REPO := https://github.com/tomaszkania/closed-ideals-of-Bl1oplusc0
 
-.PHONY: all paper check example update-pdf clean
+.PHONY: all paper check lean example update-pdf clean
 
 all: paper
 
@@ -14,6 +14,9 @@ build/$(DOC).pdf: paper/$(DOC).tex Makefile
 	mkdir -p build
 	cd paper && $(LATEX) -output-directory=../build $(DOC).tex
 	cd paper && $(LATEX) -output-directory=../build $(DOC).tex
+
+lean:
+	lake build
 
 example:
 	$(PYTHON) -B examples/fano.py
@@ -29,6 +32,7 @@ check: paper example
 		pdftotext -layout "$$pdf" build/text.txt; \
 		grep -Fq 'Theorem A.' build/text.txt; \
 		grep -Fq 'Theorem B.' build/text.txt; \
+		grep -Fq 'Theorem C.' build/text.txt; \
 		if grep -F '??' build/text.txt; then exit 1; fi; \
 	done
 	@echo "Both PDFs and the finite example passed the checks."

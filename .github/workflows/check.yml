@@ -30,3 +30,16 @@ jobs:
           name: Closed-ideals
           path: build/Closed_ideals.pdf
           if-no-files-found: error
+
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the Lean proofs
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true

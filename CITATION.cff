@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying mathematical manuscript."
-title: "ℬ(ℓ₁ ⊕ c₀) has exactly 2^𝔠 closed two-sided ideals"
+title: "Closed ideals of operators on ℓ₁ ⊕ c₀ and on ordinal C(K)-spaces"
 authors:
   - family-names: Beanland
     given-names: Kevin
@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/tomaszkania/closed-ideals-of-Bl1oplusc0"
 preferred-citation:
   type: unpublished
-  title: "ℬ(ℓ₁ ⊕ c₀) has exactly 2^𝔠 closed two-sided ideals"
+  title: "Closed ideals of operators on ℓ₁ ⊕ c₀ and on ordinal C(K)-spaces"
   authors:
     - family-names: Beanland
       given-names: Kevin
